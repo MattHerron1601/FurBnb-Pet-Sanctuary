@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FurBnB Pet Sanctuary | Pet Sitting in the Southwest Metro</title>
+<meta name="description" content="Family-run pet boarding, drop-in visits and dog walks in the Southwest Metro. Dogs, cats, reptiles and small animals welcome.">
+<meta property="og:title" content="FurBnB Pet Sanctuary">
+<meta property="og:description" content="Family-run pet boarding, drop-in visits and dog walks in the Southwest Metro.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EEEAE0;
+    --bg-warm: #E6E0D2;
+    --wood: #6B4C39;
+    --wood-dark: #4A3327;
+    --sage: #7C8F6E;
+    --sage-dark: #5C6E50;
+    --navy: #3E5A66;
+    --mustard: #E3A83B;
+    --ink: #2B2620;
+    --muted: #6b6357;
+    --paper: #FBF8F1;
+    --tape: #E9DCB8;
+    --line: #d6cfbc;
+    --shadow: rgba(43,38,32,0.12);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(124,143,110,0.08) 0, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(227,168,59,0.08) 0, transparent 45%);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.5;
+    padding-bottom: 84px; /* room for the sticky action bar */
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  :focus-visible{ outline: 3px solid var(--mustard); outline-offset: 2px; border-radius: 6px; }
+
+  .wrap{
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 48px 16px 40px;
+  }
+
+  [id]{ scroll-margin-top: 16px; }
+
+  /* ---------- HERO ---------- */
+  .hero{ text-align:center; margin-bottom: 32px; }
+
+  .sign{
+    display:inline-block;
+    background: var(--wood);
+    color: var(--paper);
+    padding: 22px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 0 var(--wood-dark), 0 18px 24px var(--shadow);
+    position: relative;
+    transform: rotate(-1.5deg);
+  }
+
+  .sign::before{
+    content:"";
+    position:absolute;
+    top:-14px; left:50%;
+    width:10px; height:10px;
+    background: #3a2a1f;
+    border-radius:50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 3px var(--tape);
+  }
+
+  .sign h1{
+    font-family:'Caveat', cursive;
+    font-size: 2.6rem;
+    font-weight:700;
+    margin: 0 0 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .sign p{ margin:0; font-size: 0.95rem; opacity: 0.9; }
+
+  .tagline{
+    margin: 22px auto 0;
+    font-size: 1.05rem;
+    color: var(--wood-dark);
+    max-width: 440px;
+  }
+
+  .badges{
+    display:flex; flex-wrap:wrap; justify-content:center; gap: 8px;
+    margin-top: 16px; padding:0; list-style:none;
+  }
+  .badges li{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    color: var(--wood-dark);
+  }
+
+  .facts{
+    margin: 12px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .facts span{ margin: 0 6px; color: var(--sage); }
+
+  .paw-row{
+    margin-top: 14px;
+    font-size: 1.1rem;
+    letter-spacing: 10px;
+    color: var(--sage-dark);
+    opacity: 0.6;
+  }
+
+  /* ---------- LINK STACK ---------- */
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap: 12px;
+    margin: 28px 0 56px;
+  }
+
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    background: var(--paper);
+    border: 1px solid rgba(43,38,32,0.08);
+    border-radius: 16px;
+    padding: 15px 20px;
+    box-shadow: 0 2px 6px var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .link-card:hover{ transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
+
+  .link-card .icon{
+    font-size: 1.4rem;
+    width: 40px; height: 40px;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--bg-warm);
+    border-radius: 10px;
+    flex-shrink:0;
+  }
+  .link-card > div{ flex: 1; }
+  .link-card::after{ content: "›"; font-size: 1.6rem; line-height: 1; color: var(--sage-dark); }
+  .link-card.accent::after{ color: var(--paper); }
+  .link-card .label{ font-weight: 600; font-size: 1.02rem; }
+  .link-card .sub{ font-size: 0.82rem; color: var(--muted); margin-top: 1px; }
+
+  .link-card.accent{ background: var(--sage); color: var(--paper); border-color: transparent; }
+  .link-card.accent .sub{ color: rgba(255,255,255,0.8); }
+  .link-card.accent .icon{ background: rgba(255,255,255,0.18); }
+
+  /* ---------- SECTIONS ---------- */
+  .section{ margin-bottom: 56px; }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--sage-dark);
+    margin: 0 0 4px;
+  }
+
+  .section h2{ margin: 0 0 16px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+
+  .card{
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-card{ font-size: 0.98rem; }
+  .about-card p:first-child{ margin-top: 0; }
+  .about-card p:last-child{ margin-bottom: 0; }
+  .about-card em{
+    color: var(--wood-dark);
+    font-style: normal;
+    border-bottom: 2px solid var(--mustard);
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset: step; }
+  .steps li{
+    counter-increment: step;
+    display:grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .steps li:first-child{ padding-top: 0; }
+  .steps li:last-child{ border-bottom: none; padding-bottom: 0; }
+  .steps li::before{
+    content: counter(step);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--wood);
+    color: var(--paper);
+    font-family:'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .steps strong{ display:block; font-size: 1rem; }
+  .steps span{ font-size: 0.9rem; color: var(--muted); }
+  .steps a{ color: var(--sage-dark); font-weight: 600; text-decoration: underline; }
+
+  /* ---------- RATES TABLE ---------- */
+  .rates{
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: 0 2px 6px var(--shadow);
+    overflow:hidden;
+  }
+
+  table{ width:100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td{ padding: 12px 16px; text-align:left; }
+
+  thead th{
+    background: var(--navy);
+    color: var(--paper);
+    font-weight:600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  tbody tr:nth-child(even){ background: var(--bg-warm); }
+  tbody td:first-child{ font-weight: 600; }
+
+  tbody tr.group-row td{
+    background: var(--sage);
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .rates-note{ font-size: 0.85rem; color: var(--muted); padding: 12px 16px 16px; margin: 0; }
+
+  /* ---------- PHOTO CORKBOARD ---------- */
+  .corkboard{
+    background: var(--tape);
+    background-image: radial-gradient(circle, rgba(43,38,32,0.06) 1px, transparent 1px);
+    background-size: 14px 14px;
+    border-radius: 16px;
+    padding: 24px;
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .polaroid{
+    background: var(--paper);
+    padding: 10px 10px 22px;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px var(--shadow);
+    position: relative;
+    transform: rotate(var(--r, -1deg));
+    text-align:center;
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+  .polaroid:nth-child(2n){ --r: 1deg; }
+  .polaroid:nth-child(3n){ --r: -1.5deg; }
+  .polaroid:hover{ transform: rotate(0deg) scale(1.03); }
+
+  .polaroid .photo-slot{
+    background: #e3ddce;
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .polaroid .photo-slot img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .polaroid .cap{
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    margin-top: 8px;
+    color: var(--wood-dark);
+  }
+
+  .polaroid::before{
+    content:"";
+    position:absolute;
+    top:-10px; left: 50%;
+    transform: translateX(-50%) rotate(-6deg);
+    width: 46px; height: 18px;
+    background: rgba(227,168,59,0.55);
+  }
+
+  .polaroid.more{ display: none; }
+  .corkboard.show-all .polaroid.more{ display: block; }
+  .more-wrap{ text-align: center; margin-top: 16px; }
+  .btn-ghost{
+    font: inherit; font-weight: 600; font-size: 0.95rem;
+    background: var(--paper); color: var(--wood-dark);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 20px; cursor: pointer;
+  }
+  .btn-ghost:hover{ border-color: var(--sage-dark); }
+
+  .hint{ text-align:center; font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position: fixed; inset: 0;
+    background: rgba(30,24,20,0.9);
+    display:none;
+    align-items:center; justify-content:center;
+    flex-direction: column;
+    padding: 16px;
+    z-index: 50;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{
+    max-width: 100%;
+    max-height: 78vh;
+    border: 8px solid var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .lightbox .lb-cap{
+    font-family:'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--paper);
+    margin-top: 10px;
+    text-align:center;
+  }
+  .lb-btn{
+    position:absolute;
+    background: var(--paper);
+    color: var(--ink);
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .lb-close{ top: 16px; right: 16px; }
+  .lb-prev{ left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-next{ right: 12px; top: 50%; transform: translateY(-50%); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{ display:flex; flex-direction:column; gap: 16px; }
+
+  .testimonial-card{
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+
+  .testimonial-card .quote-mark{
+    font-family:'Caveat', cursive;
+    font-size: 2.6rem;
+    color: var(--mustard);
+    line-height: 0.5;
+    display:block;
+    margin-bottom: 6px;
+  }
+
+  .testimonial-card p{ margin: 0 0 10px; font-size: 0.96rem; font-style: italic; }
+
+  .testimonial-card .attribution{
+    display:flex; align-items:center; gap: 8px;
+    font-size: 0.85rem; color: var(--sage-dark); font-weight: 600;
+  }
+  .testimonial-card .attribution .stars{ letter-spacing: 2px; color: var(--mustard); }
+
+  /* ---------- FORMS ---------- */
+  .form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .full{ grid-column: 1 / -1; }
+
+  .field label, .field legend{
+    display:block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--wood-dark);
+    margin-bottom: 5px;
+    padding: 0;
+  }
+  .field .opt{ font-weight: 400; color: var(--muted); }
+
+  .field input[type=text], .field input[type=tel], .field input[type=email],
+  .field input[type=date], .field select, .field textarea{
+    width: 100%;
+    font: inherit;
+    font-size: 1rem; /* 16px stops phones from zooming in */
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .field textarea{ min-height: 96px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline: none;
+    border-color: var(--sage-dark);
+    box-shadow: 0 0 0 3px rgba(124,143,110,0.25);
+  }
+
+  fieldset.field{ border: none; margin: 0; padding: 0; min-width: 0; }
+
+  .choice-row{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .choice-row label{
+    display:flex; align-items:center; gap: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    margin: 0;
+  }
+  .choice-row input{ accent-color: var(--sage-dark); }
+
+  /* star rating: inputs are in 5→1 order and shown reversed */
+  .star-input{ display:inline-flex; flex-direction: row-reverse; gap: 2px; }
+  .star-input input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .star-input label{
+    font-size: 2rem;
+    line-height: 1;
+    color: #d3cbb6;
+    cursor: pointer;
+    margin: 0;
+    padding: 2px;
+    transition: color 0.1s ease;
+  }
+  .star-input label:hover,
+  .star-input label:hover ~ label,
+  .star-input input:checked ~ label{ color: var(--mustard); }
+  .star-input input:focus-visible + label{ outline: 3px solid var(--mustard); border-radius: 6px; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap: 8px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    background: var(--wood);
+    color: var(--paper);
+    border: none;
+    border-radius: 12px;
+    padding: 13px 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--wood-dark);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--wood-dark); }
+  .btn[disabled]{ opacity: 0.6; cursor: wait; }
+  .btn.full{ width: 100%; }
+
+  .form-note{ font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; text-align:center; }
+  .hidden-field{ position:absolute; left:-9999px; }
+
+  .form-success{
+    text-align:center;
+    padding: 18px 8px;
+  }
+  .form-success .big{ font-size: 2.4rem; }
+  .form-success h3{ margin: 6px 0 4px; font-size: 1.15rem; }
+  .form-success p{ margin: 0; color: var(--muted); }
+  .form-error{ color: #9b3b2b; font-size: 0.88rem; margin: 10px 0 0; text-align:center; }
+
+  /* collapsible review form */
+  details.review-box{
+    margin-top: 18px;
+    background: var(--paper);
+    border: 2px dashed var(--sage);
+    border-radius: 16px;
+  }
+  details.review-box summary{
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    font-weight: 600;
+    display:flex; align-items:center; justify-content: space-between; gap: 10px;
+  }
+  details.review-box summary::-webkit-details-marker{ display:none; }
+  details.review-box summary .sub{ display:block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+  details.review-box summary .chev{ transition: transform 0.2s ease; font-size: 1.1rem; color: var(--sage-dark); }
+  details.review-box[open] summary .chev{ transform: rotate(180deg); }
+  details.review-box .review-body{ padding: 0 20px 20px; }
+
+  /* ---------- FAQ ---------- */
+  .faq details{
+    background: var(--paper);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px var(--shadow);
+    margin-bottom: 10px;
+  }
+  .faq summary{
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    list-style: none;
+    display:flex; justify-content: space-between; gap: 12px;
+  }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content: "+"; color: var(--sage-dark); font-size: 1.2rem; line-height: 1; }
+  .faq details[open] summary::after{ content: "–"; }
+  .faq details p{ margin: 0; padding: 0 18px 16px; font-size: 0.94rem; color: var(--muted); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .contact-card:last-child:nth-child(odd){ grid-column: 1 / -1; }
+
+  .contact-card{
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 6px var(--shadow);
+    text-align:center;
+  }
+  .contact-card .icon{ font-size: 1.6rem; }
+  .contact-card .label{ font-weight:600; margin-top:6px; font-size:0.9rem; }
+  .contact-card .value{ font-size:0.82rem; color: var(--muted); margin-top:2px; }
+
+  footer{
+    text-align:center;
+    font-size: 0.82rem;
+    color: #8a8271;
+    margin-top: 40px;
+  }
+  footer .paw-row{ opacity: 0.4; margin-bottom: 10px; }
+
+  /* ---------- STICKY ACTION BAR ---------- */
+  .action-bar{
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    background: rgba(251,248,241,0.96);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .action-bar .inner{
+    max-width: 620px; margin: 0 auto;
+    display:grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px;
+  }
+  .action-bar a{
+    display:flex; align-items:center; justify-content:center; gap: 6px;
+    border-radius: 12px;
+    padding: 11px 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .action-bar a.primary{ background: var(--sage); color: var(--paper); border-color: transparent; }
+
+  @media (max-width: 480px){
+    .corkboard{ padding: 16px; gap: 12px; }
+    .sign h1{ font-size: 2.1rem; }
+    .form-grid{ grid-template-columns: 1fr; }
+    .card{ padding: 20px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *, *::before, *::after{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="sign">
+      <h1>FurBnB Pet Sanctuary</h1>
+      <p>Home-based pet sitting &amp; boarding</p>
+    </div>
+    <p class="tagline">A real family home, a familiar routine, and someone who actually knows your pet's name while you're away.</p>
+    <p class="facts">Southwest Metro <span aria-hidden="true">·</span> All kinds of pets <span aria-hidden="true">·</span> Photo updates</p>
+  </header>
+
+  <!-- ============ LINK STACK ============ -->
+  <nav class="links" aria-label="Quick links">
+    <a class="link-card accent" href="#book">
+      <div>
+        <div class="label">Request a stay</div>
+        <div class="sub">Tell us your dates, we'll get back to you</div>
+      </div>
+    </a>
+
+    <a class="link-card" href="#rates">
+      <div>
+        <div class="label">See our rates</div>
+        <div class="sub">Boarding, walks &amp; drop-ins</div>
+      </div>
+    </a>
+
+    <a class="link-card" href="#testimonials">
+      <div>
+        <div class="label">Reviews</div>
+        <div class="sub">Read what families say, or leave your own</div>
+      </div>
+    </a>
+
+    <a class="link-card" href="furbnb-pet-intake-form.pdf" download="FurBnB-Pet-Sanctuary-Intake-Form.pdf">
+      <div>
+        <div class="label">Download intake form</div>
+        <div class="sub">Fill out before your first stay</div>
+      </div>
+    </a>
+  </nav>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <h2>Meet our family</h2>
+    <div class="card about-card">
+      <p>We're the Herron family. We've spent years around animals of every kind — dogs, cats, reptiles, birds, and small animals — and it shows in how we care for the ones who stay with us. We've personally owned and fostered a wide range of dog breeds, kept various reptiles, fish, mice, and hamsters, and understand that every animal, and every owner, has different needs.</p>
+      <p>When we're not caring for pets, you'll usually find us outside — hiking trails, spending time at the beach, exploring the forest, or just relaxing in our own backyard. We're also big fans of fishing, boating, and staying active with sports as a family.</p>
+      <p>That love of the outdoors and animals carries into how we care for your pet: <em>plenty of fresh air, real exercise, and genuine attention</em> — not just a place to stay, but a family that already knows how to make an animal feel at home.</p>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how">
+    <h2>How it works</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><div><strong>Send a request</strong><span>Use the <a href="#book">request form</a> or text us with your dates and pets.</span></div></li>
+        <li><div><strong>Free meet &amp; greet</strong><span>We meet your pet first so everyone's comfortable before the stay.</span></div></li>
+        <li><div><strong>Fill out the intake form</strong><span>Feeding, meds, routines and vet info — <a href="furbnb-pet-intake-form.pdf" download="FurBnB-Pet-Sanctuary-Intake-Form.pdf">download it here</a>.</span></div></li>
+        <li><div><strong>Relax while you're away</strong><span>Drop off (or we come to you) and get photo updates during the stay.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ RATES ============ -->
+  <section class="section" id="rates">
+    <h2>Rates</h2>
+    <div class="rates">
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Weekday</th><th>Weekend / holiday</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><td colspan="3">Boarding – at our home</td></tr>
+          <tr><td>Dog boarding (per night)</td><td>$50</td><td>$65</td></tr>
+          <tr><td>Cat boarding (per night)</td><td>$25</td><td>$32</td></tr>
+          <tr><td>Small pet boarding (per night)</td><td>$18</td><td>$22</td></tr>
+          <tr><td>Additional pet, same family</td><td colspan="2">–$5 per pet</td></tr>
+          <tr class="group-row"><td colspan="3">In-home visits – at your home</td></tr>
+          <tr><td>Feed &amp; let-out visit (20–30 min)</td><td>$18</td><td>$22</td></tr>
+          <tr><td>Dog walk (30 min)</td><td>$20</td><td>$25</td></tr>
+          <tr><td>Feed, walk &amp; playtime (45–60 min)</td><td>$28</td><td>$32</td></tr>
+        </tbody>
+      </table>
+      <p class="rates-note">Holidays are billed at the weekend rate. Your first meet &amp; greet is always free.</p>
+    </div>
+  </section>
+
+  <!-- ============ PHOTOS ============ -->
+  <section class="section" id="photos">
+    <h2>Pets we've hosted</h2>
+    <div class="corkboard">
+      <figure class="polaroid" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-05.jpg" alt="Boy hugging a dog outdoors" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">New best friends</figcaption>
+      </figure>
+      <figure class="polaroid" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-08.jpg" alt="Two puppies in the grass" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Puppy playdate</figcaption>
+      </figure>
+      <figure class="polaroid" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-13.jpg" alt="Dog resting in the backyard" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Post backyard zoomies</figcaption>
+      </figure>
+      <figure class="polaroid" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-06.jpg" alt="Two dogs napping side by side" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Cuddle time!</figcaption>
+      </figure>
+      <figure class="polaroid" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-12.jpg" alt="Woman and husky on a rocky trail" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">River walk and rock climb with Kiko</figcaption>
+      </figure>
+      <figure class="polaroid" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-03.jpg" alt="Puppy chewing a pumpkin toy" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Chewy toy fun</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-11.jpg" alt="Boy petting a husky indoors" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Making friends</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-04.jpg" alt="Dog in a Halloween costume" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Trick or treat!</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-01.jpg" alt="Cat exploring the living room" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Milo sneaking away from the camera</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-02.jpg" alt="Dog pondering what to eat" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Pumba pondering what he wants for dinner</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-07.jpg" alt="Boy walking a dog" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Off on a walk</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-09.jpg" alt="Dog resting on the deck" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">Bubba on guard duty</figcaption>
+      </figure>
+      <figure class="polaroid more" style="margin:0">
+        <div class="photo-slot"><img src="images/photo-10.jpg" alt="Two dogs sleeping in the kitchen" loading="lazy" decoding="async"></div>
+        <figcaption class="cap">All tuckered out</figcaption>
+      </figure>
+    </div>
+    <div class="more-wrap"><button class="btn-ghost" type="button" id="show-more">See all 13 photos</button></div>
+    <p class="hint">Tap any photo to see it bigger.</p>
+  </section>
+
+  <!-- ============ TESTIMONIALS + REVIEW FORM ============ -->
+  <section class="section" id="testimonials">
+    <h2>What families are saying</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>We were very happy with Matt, Teresa and Chris's services. They did drop-in service at our house with our 4 cats, 2 axolotls, and one high-maintenance husky while we were on vacation for a few days. They made sure our animals were fed, walked, and socialized, and they were very reasonably priced. We would definitely use them again!</p>
+        <div class="attribution">
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span>&mdash; Jen and Jim C.</span>
+        </div>
+      </div>
+    </div>
+
+    <details class="review-box" id="feedback">
+      <summary>
+        <span>Leave a review
+          <span class="sub">Stayed with us? It takes about a minute.</span>
+        </span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="review-body">
+        <form name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="js-netlify">
+          <input type="hidden" name="form-name" value="feedback">
+          <p class="hidden-field"><label>Leave this empty: <input name="bot-field"></label></p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fb-name">Your name</label>
+              <input id="fb-name" type="text" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="fb-pets">Pet name(s)</label>
+              <input id="fb-pets" type="text" name="pets" required>
+            </div>
+
+            <fieldset class="field full">
+              <legend>How would you rate your experience?</legend>
+              <div class="star-input">
+                <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="fb-service">Service you used <span class="opt">(optional)</span></label>
+              <select id="fb-service" name="service">
+                <option value="">Choose one</option>
+                <option>Boarding at your home</option>
+                <option>Drop-in visits at my home</option>
+                <option>Dog walks</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="fb-message">Tell us about the stay</label>
+              <textarea id="fb-message" name="message" placeholder="What went well? Anything we could do better?" required></textarea>
+            </div>
+
+            <fieldset class="field full">
+              <legend>Can we share your review on this page?</legend>
+              <div class="choice-row">
+                <label><input type="radio" name="share_ok" value="Yes" required> Yes, share it</label>
+                <label><input type="radio" name="share_ok" value="Yes, first name only"> First name only</label>
+                <label><input type="radio" name="share_ok" value="No"> Keep it private</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <button class="btn full" type="submit" style="margin-top:18px">Send review</button>
+          <p class="form-error" hidden>Something went wrong sending that. Please text us at (612) 702-3625 instead.</p>
+        </form>
+        <div class="form-success" hidden>
+          <div class="big">🐾</div>
+          <h3>Thank you!</h3>
+          <p>Your review is on its way to us. We read every one.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ REQUEST A STAY ============ -->
+  <section class="section" id="book">
+    <h2>Request a stay</h2>
+    <div class="card">
+      <form name="booking-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="js-netlify">
+        <input type="hidden" name="form-name" value="booking-request">
+        <p class="hidden-field"><label>Leave this empty: <input name="bot-field"></label></p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bk-name">Your name</label>
+            <input id="bk-name" type="text" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="bk-phone">Phone</label>
+            <input id="bk-phone" type="tel" name="phone" autocomplete="tel" required>
+          </div>
+          <div class="field full">
+            <label for="bk-email">Email <span class="opt">(optional)</span></label>
+            <input id="bk-email" type="email" name="email" autocomplete="email">
+          </div>
+          <div class="field full">
+            <label for="bk-service">What do you need?</label>
+            <select id="bk-service" name="service" required>
+              <option value="">Choose one</option>
+              <option>Boarding at your home</option>
+              <option>Drop-in visits at my home</option>
+              <option>Dog walks</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bk-start">Start date</label>
+            <input id="bk-start" type="date" name="start_date" required>
+          </div>
+          <div class="field">
+            <label for="bk-end">End date <span class="opt">(optional)</span></label>
+            <input id="bk-end" type="date" name="end_date">
+          </div>
+          <div class="field full">
+            <label for="bk-pets">Your pets</label>
+            <input id="bk-pets" type="text" name="pets" placeholder="e.g. 2 dogs (lab, beagle) and 1 cat" required>
+          </div>
+          <div class="field full">
+            <label for="bk-notes">Anything else? <span class="opt">(optional)</span></label>
+            <textarea id="bk-notes" name="notes" placeholder="Special needs, medications, best time to reach you…"></textarea>
+          </div>
+        </div>
+
+        <button class="btn full" type="submit" style="margin-top:18px">Send request</button>
+        <p class="form-note">Sending a request doesn't book anything yet. We'll reach out to confirm and set up a free meet &amp; greet.</p>
+        <p class="form-error" hidden>Something went wrong sending that. Please text us at (612) 702-3625 instead.</p>
+      </form>
+      <div class="form-success" hidden>
+        <div class="big">📅</div>
+        <h3>Request received!</h3>
+        <p>We'll get back to you soon, usually the same day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq">
+    <h2>Common questions</h2>
+    <details>
+      <summary>What kinds of pets do you care for?</summary>
+      <p>Dogs, cats, small animals, reptiles and birds. We've even cared for axolotls. If your pet is a little unusual, just ask.</p>
+    </details>
+    <details>
+      <summary>Do we meet before the first stay?</summary>
+      <p>Yes. Every new client gets a free meet &amp; greet so your pet can get to know us before you leave.</p>
+    </details>
+    <details>
+      <summary>What do you need from me?</summary>
+      <p>A completed intake form (feeding, medications, routines and vet info), plus your pet's food and any medications for the stay.</p>
+    </details>
+    <details>
+      <summary>Where do you serve?</summary>
+      <p>We're based in the Southwest Metro. Boarding happens at our home, and drop-in visits and walks happen at yours.</p>
+    </details>
+    <details>
+      <summary>Will I hear how my pet is doing?</summary>
+      <p>Yes. We send photo and text updates during every stay.</p>
+    </details>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <h2>Get in touch</h2>
+    <div class="contact-grid">
+      <a class="contact-card" href="tel:+16127023625">
+        <div class="label">Call</div>
+        <div class="value">(612) 702-3625</div>
+      </a>
+      <a class="contact-card" href="sms:+16127023625">
+        <div class="label">Text</div>
+        <div class="value">(612) 702-3625</div>
+      </a>
+      <a class="contact-card" href="https://www.facebook.com/profile.php?id=61592765382119" target="_blank" rel="noopener">
+        <div class="label">Facebook</div>
+        <div class="value">FurBnb Pet Sanctuary</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="paw-row">🐾 🐾 🐾</div>
+    <p>Made with care by the Herron family &middot; serving the Southwest Metro</p>
+  </footer>
+
+</div>
+
+<!-- ============ STICKY ACTION BAR ============ -->
+<div class="action-bar">
+  <div class="inner">
+    <a href="tel:+16127023625">📞 Call</a>
+    <a href="sms:+16127023625">💬 Text</a>
+    <a class="primary" href="#book">📅 Request a stay</a>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <img alt="">
+  <div class="lb-cap"></div>
+  <button class="lb-btn lb-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<script>
+  /* ---- Forms: send to Netlify without leaving the page ---- */
+  document.querySelectorAll('form.js-netlify').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type=submit]');
+      var err = form.querySelector('.form-error');
+      var success = form.parentElement.querySelector('.form-success');
+      btn.disabled = true;
+      err.hidden = true;
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.hidden = true;
+        success.hidden = false;
+      }).catch(function () {
+        err.hidden = false;
+        btn.disabled = false;
+      });
+    });
+  });
+
+  /* ---- Don't allow an end date before the start date ---- */
+  var start = document.getElementById('bk-start');
+  var end = document.getElementById('bk-end');
+  var today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  start.min = today.toISOString().slice(0, 10);
+  start.addEventListener('change', function () { end.min = start.value; });
+
+  /* ---- Open the review form when someone follows a #feedback link ---- */
+  function openReviewFromHash() {
+    if (location.hash === '#feedback') document.getElementById('feedback').open = true;
+  }
+  window.addEventListener('hashchange', openReviewFromHash);
+  openReviewFromHash();
+
+  /* ---- Show the rest of the photos ---- */
+  document.getElementById('show-more').addEventListener('click', function () {
+    document.querySelector('.corkboard').classList.add('show-all');
+    this.parentElement.remove();
+  });
+
+  /* ---- Photo lightbox ---- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.polaroid'));
+  var box = document.querySelector('.lightbox');
+  var boxImg = box.querySelector('img');
+  var boxCap = box.querySelector('.lb-cap');
+  var current = 0;
+  var lastFocus = null;
+
+  function show(i) {
+    current = (i + cards.length) % cards.length;
+    var img = cards[current].querySelector('img');
+    boxImg.src = img.src;
+    boxImg.alt = img.alt;
+    boxCap.textContent = cards[current].querySelector('.cap').textContent;
+  }
+  function openBox(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    box.classList.add('open');
+    box.querySelector('.lb-close').focus();
+  }
+  function closeBox() {
+    box.classList.remove('open');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  cards.forEach(function (card, i) {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'View larger: ' + card.querySelector('.cap').textContent);
+    card.addEventListener('click', function () { openBox(i); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(i); }
+    });
+  });
+
+  box.querySelector('.lb-close').addEventListener('click', closeBox);
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') closeBox();
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  /* swipe left/right on phones */
+  var touchX = null;
+  box.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+</script>
+</body>
+</html>
